@@ -30,3 +30,4 @@ dotenvy = "0.15"
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1.6", features = ["serde", "v4"] }
 config = "0.13"
+async-trait = "0.1.89"

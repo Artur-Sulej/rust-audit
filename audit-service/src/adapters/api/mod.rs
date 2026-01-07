@@ -1,1 +1,1 @@
-// API adapters (HTTP/gRPC)
+pub mod http;

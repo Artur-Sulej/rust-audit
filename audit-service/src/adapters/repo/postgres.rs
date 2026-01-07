@@ -1,6 +1,7 @@
 use crate::domain::models::AuditEvent;
+use crate::domain::ports::AuditRepository;
 use sqlx::PgPool;
-use std::sync::Arc;
+use async_trait::async_trait;
 
 #[derive(Clone)]
 pub struct PostgresRepo {
@@ -11,8 +12,11 @@ impl PostgresRepo {
     pub fn new(pool: PgPool) -> Self {
         Self { pool }
     }
+}
 
-    pub async fn insert(&self, event: &AuditEvent) -> Result<(), sqlx::Error> {
+#[async_trait]
+impl AuditRepository for PostgresRepo {
+    async fn insert(&self, event: &AuditEvent) -> Result<(), anyhow::Error> {
         sqlx::query!(
             r#"
             INSERT INTO audit_events 
